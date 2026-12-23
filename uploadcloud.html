@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CloudDrive — Powered by jsDelivr</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Assets served via jsDelivr CDN from codingwithom/cloudupload -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/codingwithom/cloudupload@main/assets/css/stude-theme.css">
+  <link rel="manifest" href="https://cdn.jsdelivr.net/gh/codingwithom/cloudupload@main/manifest.json">
+  <link rel="icon" type="image/svg+xml" href="https://cdn.jsdelivr.net/gh/codingwithom/cloudupload@main/icon.svg">
+  <script src="https://cdn.jsdelivr.net/gh/codingwithom/cloudupload@main/assets/js/vfx.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/gh/codingwithom/cloudupload@main/assets/js/turbo-transfer.js" defer></script>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 sm:p-8">
+  <main class="max-w-xl w-full bg-white rounded-3xl p-7 sm:p-9 space-y-6 studio-card">
+    <div class="flex items-center space-x-3">
+      <div class="w-12 h-12 rounded-2xl bg-blue-600 flex items-center justify-center text-xl">
+        <i class="fa-solid fa-cloud"></i>
+      </div>
+      <div>
+        <h1 class="text-2xl font-extrabold">CloudDrive</h1>
+        <p class="text-xs text-slate-500">Static assets loaded from jsDelivr CDN (<code>codingwithom/cloudupload</code>)</p>
+      </div>
+    </div>
+
+    <div class="p-4 rounded-2xl bg-slate-100 space-y-2 text-xs">
+      <label for="backend-url" class="font-bold text-slate-700 block">PHP Backend URL</label>
+      <div class="flex gap-2">
+        <input id="backend-url" type="url" placeholder="https://your-domain.com" class="flex-1 px-3 py-2 rounded-xl text-xs">
+        <button type="button" onclick="saveBackend()" class="px-4 py-2 bg-blue-600 rounded-xl font-bold text-xs">Save</button>
+      </div>
+      <p class="text-[11px] text-slate-500">
+        jsDelivr only serves static files (CSS/JS/icons). Point this to the host running your PHP files (<code>index.php</code>, <code>api/*.php</code>, <code>stream.php</code>). Defaults to the current origin.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-bold">
+      <a data-route="/index.php" class="p-4 rounded-2xl bg-blue-600 flex items-center justify-center gap-2 cursor-pointer">
+        <i class="fa-solid fa-folder-open"></i><span>My Drive</span>
+      </a>
+      <a data-route="/library" class="p-4 rounded-2xl bg-slate-100 flex items-center justify-center gap-2 cursor-pointer">
+        <i class="fa-solid fa-globe text-blue-600"></i><span>Public Library</span>
+      </a>
+      <a data-route="/localsend" class="p-4 rounded-2xl bg-slate-100 flex items-center justify-center gap-2 cursor-pointer">
+        <i class="fa-solid fa-paper-plane text-blue-600"></i><span>LocalSend &amp; Chat</span>
+      </a>
+      <a data-route="/temp.php" class="p-4 rounded-2xl bg-slate-100 flex items-center justify-center gap-2 cursor-pointer">
+        <i class="fa-solid fa-stopwatch text-blue-600"></i><span>Temp Share</span>
+      </a>
+      <a data-route="/admin/" class="sm:col-span-2 p-3.5 rounded-2xl bg-slate-100 flex items-center justify-center gap-2 cursor-pointer text-xs">
+        <i class="fa-solid fa-shield-halved text-blue-600"></i><span>Admin Panel</span>
+      </a>
+    </div>
+  </main>
+
+  <script>
+    const input = document.getElementById('backend-url');
+    const getBase = () => (localStorage.getItem('cd_backend_url') || window.location.origin).replace(/\/+$/, '');
+    function applyLinks() {
+      const base = getBase();
+      input.value = base;
+      document.querySelectorAll('[data-route]').forEach((a) => {
+        a.href = base + a.getAttribute('data-route');
+      });
+    }
+    function saveBackend() {
+      const v = input.value.trim().replace(/\/+$/, '');
+      if (v) localStorage.setItem('cd_backend_url', v);
+      else localStorage.removeItem('cd_backend_url');
+      applyLinks();
+    }
+    applyLinks();
+  </script>
+</body>
+</html>

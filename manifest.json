@@ -1,0 +1,24 @@
+{
+  "name": "CloudDrive — Fast Share & LocalSend",
+  "short_name": "CloudDrive",
+  "description": "Soft UI cloud drive, public library, and high-speed LocalSend v2 file transfer.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F2F7FC",
+  "theme_color": "#2563EB",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    { "name": "LocalSend Transfer", "url": "/localsend" },
+    { "name": "Public Library", "url": "/library" },
+    { "name": "Temp Share", "url": "/temp.php" }
+  ]
+}
